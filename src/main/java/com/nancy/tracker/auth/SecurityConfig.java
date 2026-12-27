@@ -20,7 +20,7 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            .csrf(csrf -> csrf.ignoringRequestMatchers("/api/auth/signup", "/api/auth/login"))
+            .csrf(csrf -> csrf.spa().ignoringRequestMatchers("/api/auth/signup", "/api/auth/login"))
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/hello", "/api/auth/signup", "/error").permitAll()
                 .anyRequest().authenticated())
@@ -34,3 +34,4 @@ public class SecurityConfig {
         return http.build();
     }
 }
+
