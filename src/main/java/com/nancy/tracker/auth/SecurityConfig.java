@@ -29,9 +29,13 @@ public class SecurityConfig {
                 .usernameParameter("email")
                 .successHandler((request, response, authentication) -> response.setStatus(204))
                 .failureHandler((request, response, exception) -> response.setStatus(401)))
+            .logout(logout -> logout
+                .logoutUrl("/api/auth/logout")
+                .logoutSuccessHandler((request, response, authentication) -> response.setStatus(204)))
             .exceptionHandling(errors -> errors
                 .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)));
         return http.build();
     }
 }
+
 
