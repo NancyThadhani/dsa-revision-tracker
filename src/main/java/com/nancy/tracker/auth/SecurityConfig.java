@@ -2,10 +2,12 @@ package com.nancy.tracker.auth;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 
 @Configuration
 public class SecurityConfig {
@@ -18,10 +20,17 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            .csrf(csrf -> csrf.ignoringRequestMatchers("/api/auth/signup"))
+            .csrf(csrf -> csrf.ignoringRequestMatchers("/api/auth/signup", "/api/auth/login"))
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/hello", "/api/auth/signup", "/error").permitAll()
-                .anyRequest().authenticated());
+                .anyRequest().authenticated())
+            .formLogin(form -> form
+                .loginProcessingUrl("/api/auth/login")
+                .usernameParameter("email")
+                .successHandler((request, response, authentication) -> response.setStatus(204))
+                .failureHandler((request, response, exception) -> response.setStatus(401)))
+            .exceptionHandling(errors -> errors
+                .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)));
         return http.build();
     }
 }
