@@ -63,3 +63,23 @@ button {
 button:disabled { opacity: 0.6; cursor: default; }
 button.link { padding: 4px; color: var(--accent); background: none; font-weight: 500; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: var(--text); text-underline-offset: 3px; }
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.row > div { min-width: 0; overflow-wrap: anywhere; }
+.row > .muted, .row > button { flex-shrink: 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.tag { margin-left: 10px; font-size: 0.8rem; }
+.easy { color: #5fd38d; }
+.medium { color: #ffb224; }
+.hard { color: #ff8a80; }

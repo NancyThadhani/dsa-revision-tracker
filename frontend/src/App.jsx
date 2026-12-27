@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api } from './api'
 import AuthForm from './AuthForm'
+import Dashboard from './Dashboard'
 
 export default function App() {
   const [user, setUser] = useState(null)
@@ -28,6 +29,7 @@ export default function App() {
         <button className="link" onClick={logout}>Log out</button>
       </header>
       <p className="muted">Logged in as {user.email}</p>
+      <Dashboard onExpired={() => setUser(null)} />
     </main>
   )
 }
