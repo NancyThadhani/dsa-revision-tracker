@@ -22,7 +22,7 @@ public class SecurityConfig {
         http
             .csrf(csrf -> csrf.spa().ignoringRequestMatchers("/api/auth/signup", "/api/auth/login"))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/hello", "/api/auth/signup", "/error").permitAll()
+                .requestMatchers("/hello", "/", "/index.html", "/assets/**", "/favicon.svg", "/icons.svg", "/api/auth/signup", "/error").permitAll()
                 .anyRequest().authenticated())
             .formLogin(form -> form
                 .loginProcessingUrl("/api/auth/login")
@@ -37,5 +37,6 @@ public class SecurityConfig {
         return http.build();
     }
 }
+
 
 
