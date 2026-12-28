@@ -14,9 +14,11 @@ import org.springframework.stereotype.Service;
 public class DatabaseUserDetailsService implements UserDetailsService {
 
     private final UserRepository users;
+    private final LoginLimiter limiter;
 
-    DatabaseUserDetailsService(UserRepository users) {
+    DatabaseUserDetailsService(UserRepository users, LoginLimiter limiter) {
         this.users = users;
+        this.limiter = limiter;
     }
 
     @Override
@@ -25,6 +27,7 @@ public class DatabaseUserDetailsService implements UserDetailsService {
             .map(user -> User.withUsername(user.getEmail())
                 .password(user.getPasswordHash())
                 .roles("USER")
+                .accountLocked(limiter.isBlocked(user.getEmail()))
                 .build())
             .orElseThrow(() -> new UsernameNotFoundException("User not found"));
     }

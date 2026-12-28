@@ -4,6 +4,7 @@ import { api, postJson } from './api'
 const MESSAGES = {
   400: 'Enter a valid email and a password of 8 to 72 characters.',
   401: 'Wrong email or password.',
+  429: 'Too many attempts. Please try again in 15 minutes.',
   409: 'That email already has an account. Try logging in.',
 }
 
@@ -60,3 +61,4 @@ export default function AuthForm({ onLogin }) {
     </main>
   )
 }
+
